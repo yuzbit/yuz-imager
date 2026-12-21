@@ -61,7 +61,9 @@ for arch in $ARCHS; do
     *) die "unknown arch $arch" ;;
   esac
   echo "== build $VERSION for windows/$arch"
-  wails build -clean -platform "windows/$arch"
+  # a PC without the WebView2 runtime (Windows 10 before 2021, trimmed Windows builds) gets Wails' prompt to install
+  # it; with "embed" Microsoft's 2 MB bootstrapper is inside the exe, so only the runtime itself is downloaded
+  wails build -clean -platform "windows/$arch" -webview2 embed
   # wails adds a replace comment with a local path to go.mod; keep it out of the repo
   sed -i.bak '/^\/\/ replace github.com\/wailsapp/d' go.mod && rm -f go.mod.bak
   fetch_wimlib "$warch"

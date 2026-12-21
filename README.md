@@ -71,7 +71,8 @@ ISO, `go test -tags imagetest ./internal/windows` with `YUZ_WIN_TEST_ISO`, `YUZ_
 
 The same app, built with `scripts/package-windows.sh` (on a Mac: Wails cross-compiles) as a zip per architecture
 holding `Yuz Imager.exe`, `wimlib-imagex.exe` and `libwim-15.dll`. It needs the WebView2 runtime, which Windows 11
-and current Windows 10 have. What differs from the Mac:
+and current Windows 10 have; where it is missing (older Windows 10, trimmed Windows builds) the app offers to
+install it, with Microsoft's bootstrapper embedded in the exe, which then downloads the runtime (about 150 MB). What differs from the Mac:
 
 - **Permission.** The app runs as the user (`asInvoker` manifest), so drag and drop from Explorer works. Erasing a
   drive starts `Yuz Imager.exe --yuz-helper <pipe>` through UAC (`elevate_windows.go`); the helper lists the drives
