@@ -27,6 +27,13 @@ var (
 	ErrIO            = errors.New("io")
 )
 
+// Device is an open drive, as Open returns it.
+type Device interface {
+	io.ReaderAt
+	io.WriterAt
+	io.Closer
+}
+
 // Progress reports bytes done out of total.
 type Progress func(done, total int64)
 

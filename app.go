@@ -7,6 +7,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	goruntime "runtime"
 	"strings"
 	"sync"
 	"time"
@@ -414,11 +415,8 @@ func (a *App) Write(id string) (*Written, error) {
 	}
 	defer end()
 	start := time.Now()
-	write := a.write
-	if src.win != nil {
-		write = a.writeWindows
-	}
-	ejected, err := write(ctx, src, *drv)
+	j := &job{Path: src.path, SHA256: src.sha256, Size: src.Size, Win: src.win, Drive: *drv, Wimlib: wimlib()}
+	ejected, err := a.runJob(ctx, j, a.phases())
 	if err != nil {
 		if !errors.Is(err, flash.ErrAuth) && !errors.Is(err, disk.ErrChanged) && !disk.Exists(context.Background(), *drv) {
 			err = disk.ErrGone
@@ -430,18 +428,58 @@ func (a *App) Write(id string) (*Written, error) {
 	return &Written{Seconds: time.Since(start).Seconds(), Ejected: ejected}, nil
 }
 
-// write does the work of Write and reports whether the drive could be ejected.
-func (a *App) write(ctx context.Context, src *Source, d disk.Drive) (bool, error) {
+// phases turns a job's progress into "progress" events, each phase with its own rate.
+func (a *App) phases() report {
+	byPhase := map[string]func(done, total int64){}
+	return func(phase string, done, total int64) {
+		r, ok := byPhase[phase]
+		if !ok {
+			r = a.reporter(phase)
+			byPhase[phase] = r
+		}
+		r(done, total)
+	}
+}
+
+// report is how a job tells how far it has got: phase is hash, write, verify, format, copy or eject.
+type report func(phase string, done, total int64)
+
+// job is one write, with everything needed to do it, so that it can run in this process or, on Windows, in the
+// elevated helper the app starts for it (see elevate_windows.go).
+type job struct {
+	Path   string         `json:"path"`
+	SHA256 string         `json:"sha256"`
+	Size   int64          `json:"size"`
+	Win    *windows.Image `json:"win,omitempty"`
+	Drive  disk.Drive     `json:"drive"`
+	Wimlib string         `json:"-"` // never taken from the request: the helper finds its own
+}
+
+// run writes the job and reports whether the drive could be ejected.
+func (j *job) run(ctx context.Context, rep report) (bool, error) {
+	if j.Win != nil {
+		return j.writeWindows(ctx, rep)
+	}
+	return j.write(ctx, rep)
+}
+
+func (rep report) phase(phase string) flash.Progress {
+	return func(done, total int64) { rep(phase, done, total) }
+}
+
+// write erases the drive, writes the image, reads it back to verify it and ejects the drive.
+func (j *job) write(ctx context.Context, rep report) (bool, error) {
+	d := j.Drive
 	// the drive must still be the one the user picked, and still not hold the system or the image
-	if err := disk.Recheck(ctx, d, src.path); err != nil {
+	if err := disk.Recheck(ctx, d, j.Path); err != nil {
 		return false, err
 	}
-	in, err := os.Open(src.path)
+	in, err := os.Open(j.Path)
 	if err != nil {
 		return false, err
 	}
 	defer in.Close()
-	if fi, err := in.Stat(); err != nil || fi.Size() != src.Size {
+	if fi, err := in.Stat(); err != nil || fi.Size() != j.Size {
 		return false, flash.ErrSourceChanged
 	}
 	if err := disk.Unmount(ctx, d); err != nil {
@@ -454,33 +492,37 @@ func (a *App) write(ctx context.Context, src *Source, d disk.Drive) (bool, error
 		return false, err
 	}
 	defer out.Close()
-	// volumes may have been mounted again while the password prompt was open
-	if err := disk.Unmount(ctx, d); err != nil {
+	// on a Mac, volumes may have been mounted again while the password prompt was open; on Windows, Open itself
+	// keeps every volume locked and dismounted until the drive is closed
+	if goruntime.GOOS != "windows" {
+		if err := disk.Unmount(ctx, d); err != nil {
+			return false, err
+		}
+	}
+	if _, err := flash.Write(ctx, in, out, j.Size, j.SHA256, rep.phase("write")); err != nil {
 		return false, err
 	}
-	if _, err := flash.Write(ctx, in, out, src.Size, src.sha256, a.reporter("write")); err != nil {
-		return false, err
-	}
-	if err := flash.Verify(ctx, out, src.Size, src.sha256, a.reporter("verify")); err != nil {
+	if err := flash.Verify(ctx, out, j.Size, j.SHA256, rep.phase("verify")); err != nil {
 		return false, err
 	}
 	out.Close()
-	runtime.EventsEmit(a.ctx, "progress", Progress{Phase: "eject", Done: 0, Total: 1})
+	rep("eject", 0, 1)
 	if err := disk.Eject(ctx, d); err != nil {
-		log.Printf("eject: %v", err) // written and verified; the user can still eject it in Finder
+		log.Printf("eject: %v", err) // written and verified; the user can still eject it themselves
 		return false, nil
 	}
 	return true, nil
 }
 
 // writeWindows erases the drive as FAT32 and copies the Windows installer onto it, then checks and ejects it.
-func (a *App) writeWindows(ctx context.Context, src *Source, d disk.Drive) (bool, error) {
-	if err := disk.Recheck(ctx, d, src.path); err != nil {
+func (j *job) writeWindows(ctx context.Context, rep report) (bool, error) {
+	d := j.Drive
+	if err := disk.Recheck(ctx, d, j.Path); err != nil {
 		return false, err
 	}
-	if sum, err := release.HashFile(ctx, src.path, a.reporter("hash")); err != nil {
+	if sum, err := release.HashFile(ctx, j.Path, release.Progress(rep.phase("hash"))); err != nil {
 		return false, err
-	} else if sum != src.sha256 {
+	} else if sum != j.SHA256 {
 		return false, flash.ErrSourceChanged
 	}
 	if err := disk.Unmount(ctx, d); err != nil {
@@ -488,16 +530,10 @@ func (a *App) writeWindows(ctx context.Context, src *Source, d disk.Drive) (bool
 	}
 	awake := flash.KeepAwake()
 	defer awake()
-	report := map[string]func(done, total int64){}
-	for _, p := range []string{"format", "copy", "verify"} {
-		report[p] = a.reporter(p)
-	}
-	if _, err := windows.Write(ctx, src.path, src.win, d.ID, wimlib(), func(phase string, done, total int64) {
-		report[phase](done, total)
-	}); err != nil {
+	if _, err := windows.Write(ctx, j.Path, j.Win, d.ID, j.Wimlib, windows.Progress(rep)); err != nil {
 		return false, err
 	}
-	runtime.EventsEmit(a.ctx, "progress", Progress{Phase: "eject", Done: 0, Total: 1})
+	rep("eject", 0, 1)
 	if err := disk.Eject(ctx, d); err != nil {
 		log.Printf("eject: %v", err)
 		return false, nil
@@ -511,7 +547,11 @@ func wimlib() string {
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(filepath.Dir(exe), "wimlib-imagex")
+	name := "wimlib-imagex"
+	if goruntime.GOOS == "windows" {
+		name += ".exe"
+	}
+	return filepath.Join(filepath.Dir(exe), name)
 }
 
 // reportFailure tells the release center that a write failed: the error code, what was being written and how

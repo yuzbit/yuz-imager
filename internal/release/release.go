@@ -18,12 +18,9 @@ import (
 	"time"
 )
 
-// Self is this app's own ID at the release center, and Desktop the platform it is published under:
-// one universal DMG for Intel and Apple silicon Macs.
-const (
-	Self    = "yuz-imager"
-	Desktop = "macos"
-)
+// Self is this app's own ID at the release center. Desktop, the platform this build is published under, is set per
+// system in desktop_*.go: one universal DMG for Intel and Apple silicon Macs, one zip per Windows architecture.
+const Self = "yuz-imager"
 
 // The release center's address and its signing public key (the key every Yuzbit app trusts).
 var (

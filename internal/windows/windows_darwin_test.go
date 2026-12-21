@@ -50,15 +50,15 @@ func TestWriteToRAMDisk(t *testing.T) {
 
 func TestNotWindows(t *testing.T) {
 	root := t.TempDir()
-	if _, err := inspect(root); err != ErrNotWindows {
+	if _, err := inspectFS(os.DirFS(root)); err != ErrNotWindows {
 		t.Fatalf("got %v", err)
 	}
 	os.MkdirAll(filepath.Join(root, "EFI", "Boot"), 0o755)
 	os.WriteFile(filepath.Join(root, "EFI", "Boot", "BOOTX64.EFI"), []byte("x"), 0o644)
 	os.MkdirAll(filepath.Join(root, "Sources"), 0o755)
 	os.WriteFile(filepath.Join(root, "Sources", "Install.wim"), []byte("wim"), 0o644)
-	im, err := inspect(root)
-	if err != nil || im.WIM != filepath.Join("Sources", "Install.wim") || im.Files != 2 || im.Split {
+	im, err := inspectFS(os.DirFS(root))
+	if err != nil || im.WIM != "Sources/Install.wim" || im.Files != 2 || im.Split {
 		t.Fatalf("got %+v %v", im, err)
 	}
 }

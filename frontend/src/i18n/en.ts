@@ -67,6 +67,13 @@ const en = {
   done: 'Done',
   back: 'Back',
   failTitle: "Couldn't write",
+  // on Windows these replace the texts of the same name, which speak of a Mac
+  windows: {
+    localSub: 'An .img or .iso file on this PC',
+    passwordNext: 'Windows will ask for permission before writing.',
+    winErase: 'The drive is erased as FAT32 and the installer files are copied onto it. It starts any UEFI PC. Windows will ask for permission first.',
+    doneSubEject: '{name} has been written and verified. Use “Safely Remove Hardware” before removing the drive.',
+  },
   err: {
     offline: "Can't connect to the server",
     bad_signature: "The list couldn't be verified",

@@ -1,16 +1,15 @@
-//go:build !darwin
+//go:build !darwin && !windows
 
 package flash
 
 import (
 	"context"
 	"errors"
-	"os"
 )
 
 // Windows and Linux come later.
 
-func Open(ctx context.Context, device string) (*os.File, error) {
+func Open(ctx context.Context, device string) (Device, error) {
 	return nil, errors.New("unsupported")
 }
 

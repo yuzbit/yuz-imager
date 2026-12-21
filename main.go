@@ -15,6 +15,10 @@ import (
 var assets embed.FS
 
 func main() {
+	if helperMain() { // on Windows, the elevated copy that writes a drive for the app (see elevate_windows.go)
+		return
+	}
+	startLog()
 	app := NewApp()
 	err := wails.Run(&options.App{
 		Title:            "Yuz Imager",
@@ -26,7 +30,7 @@ func main() {
 		OnStartup:        app.startup,
 		// an image dropped on the window becomes the local file; the page never opens it itself
 		DragAndDrop: &options.DragAndDrop{EnableFileDrop: true, DisableWebViewDrop: true},
-		Bind:             []any{app},
+		Bind:        []any{app},
 		Mac: &mac.Options{
 			TitleBar:             mac.TitleBarHiddenInset(),
 			DisableZoom:          true,

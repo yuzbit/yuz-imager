@@ -69,6 +69,12 @@ const zh: Dict = {
   done: '完成',
   back: '返回',
   failTitle: '写入失败',
+  windows: {
+    localSub: '这台电脑上的 .img 或 .iso 文件',
+    passwordNext: '写入前 Windows 会请求权限。',
+    winErase: 'U 盘会被抹成 FAT32，再把安装文件复制进去，任何 UEFI 电脑都能从它启动。写入前 Windows 会请求权限。',
+    doneSubEject: '{name} 已写入并校验通过。拔出前请先用“安全删除硬件”弹出 U 盘。',
+  },
   err: {
     offline: '无法连接服务器',
     bad_signature: '系统列表无法通过验证',

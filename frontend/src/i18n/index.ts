@@ -3,7 +3,11 @@ import zh from './zh'
 
 const lang = (navigator.language || 'en').toLowerCase()
 
-export const t: Dict = lang.startsWith('zh') ? zh : en
+// the app's own window on Windows is WebView2, whose user agent names Windows
+const onWindows = navigator.userAgent.includes('Windows')
+const dict: Dict = lang.startsWith('zh') ? zh : en
+
+export const t: Dict = onWindows ? { ...dict, ...dict.windows } : dict
 
 export function fill(s: string, v: Record<string, string>) {
   return s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '')

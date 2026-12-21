@@ -12,7 +12,7 @@ import (
 
 // Open asks macOS for read-write access to a raw drive node through authopen, which shows the system's own
 // password prompt and hands back an open file descriptor. Nothing in this program runs as root.
-func Open(ctx context.Context, device string) (*os.File, error) {
+func Open(ctx context.Context, device string) (Device, error) {
 	if !strings.HasPrefix(device, "/dev/rdisk") {
 		return nil, fmt.Errorf("not a raw disk: %s", device)
 	}
