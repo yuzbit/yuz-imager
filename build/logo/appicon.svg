@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><mask id="plug" maskUnits="userSpaceOnUse" x="0" y="0" width="806" height="1000">
+  <rect width="806" height="1000" fill="#fff"/>
+  <path fill="#000" d="M283 372h237a25 25 0 0 1 25 25v118a25 25 0 0 1-25 25h-15v460H298V540h-15a25 25 0 0 1-25-25V397a25 25 0 0 1 25-25z"/>
+</mask></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="#121212"/><g transform="translate(220.7 154.2) scale(0.7229)" fill="#FFE03A"><g mask="url(#plug)"><circle cx="400" cy="560" r="347"/><path d="M300 232C330 222 345 182 400 180C455 182 470 222 500 232Z"/></g><rect x="302" y="418" width="68" height="69"/><rect x="435" y="418" width="68" height="69"/><path d="M458 200C478 140 540 96 635 92C612 152 560 200 458 200Z"/></g></svg>
