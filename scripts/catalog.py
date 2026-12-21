@@ -4,9 +4,10 @@
   scripts/catalog.py [out.json]        → build/catalog/catalog.json by default
 
 Every image gets its size from the server and its sha256 from the project's official checksum list, so the app
-can check what it downloads. Publish the file as the app `yuz-imager-catalog`, platform `catalog`:
+can check what it downloads. Publish the file under the app `yuz-imager`, platform `catalog`, with
+version yyyy.mm.dd and build yyyymmddNN (far above the app's own builds, which are a*1000000+b*1000+c):
 
-  scripts/release yuz-imager-catalog <version> <build> catalog=build/catalog/catalog.json   (from the releases repo)
+  scripts/release yuz-imager 2026.12.20 2026122001 catalog=build/catalog/catalog.json   (from the releases repo)
 
 Systems are grouped by category (the sidebar of More); the ones marked featured are the tiles on the main screen.
 An image published only compressed (.img.gz, .img.bz2) is marked "compression": "gzip" or "bzip2" and also
@@ -24,7 +25,7 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-UA = {"User-Agent": "yuz-imager-catalog"}
+UA = {"User-Agent": "yuz-imager-catalog-builder"}
 
 
 def curl(*args):

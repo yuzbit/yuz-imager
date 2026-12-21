@@ -19,10 +19,12 @@ import (
 	"strings"
 )
 
-// The list of systems is published at the release center like any app: the app CatalogApp, one file on the
-// platform CatalogPlatform. Publishing a new list there changes what every copy shows, with no new Yuz Imager.
+// The list of systems is published at the release center under Yuz Imager itself, as the one file of the platform
+// CatalogPlatform. The release center gives each platform its newest release, so a release carrying only a new
+// list changes what every copy shows without offering a new Yuz Imager. A list release takes its build number
+// from the date (yyyymmddNN), far above the app's own (BuildOf), so the two never collide.
 const (
-	CatalogApp      = "yuz-imager-catalog"
+	CatalogApp      = Self
 	CatalogPlatform = "catalog"
 	catalogLimit    = 4 << 20
 )

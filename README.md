@@ -5,7 +5,7 @@ release center (up.yuzbit.com), so it can change without a new version of the ap
 
 ## How it stays safe
 
-- The list is the release center app `yuz-imager-catalog`, platform `catalog`. Its release notes must carry a valid
+- The list is published under the release center app `yuz-imager`, platform `catalog`, in a release of its own. Its release notes must carry a valid
   ed25519 signature, and the list file must match the size and sha256 in them. The last good list is kept and checked
   again before it is used offline.
 - Every image in the list has its size and sha256 from the project's official checksums; a download only counts when
@@ -27,7 +27,8 @@ go test ./internal/...
 
 ```
 scripts/catalog.py                   # → build/catalog/catalog.json, from each project's own download site
-scripts/release yuz-imager-catalog <version> <build> catalog=build/catalog/catalog.json   # from the releases repo
+# a list release: version yyyy.mm.dd, build yyyymmddNN (NN counts that day's lists from 01), from the releases repo
+scripts/release yuz-imager 2026.12.20 2026122001 catalog=build/catalog/catalog.json
 ```
 
 Each system has a `category` (nas, desktop, server, virtualization, router, windows), the sidebar of More; the ones
