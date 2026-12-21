@@ -4,6 +4,10 @@ import { backend, type CatalogState, type Drive, type Image, type Progress, type
 import { errText, fill, t } from './i18n'
 import * as I from './icons'
 
+// Windows draws its own title bar with the app's name and icon, so the page leaves out its own
+const onWindows = navigator.userAgent.includes('Windows')
+if (onWindows) document.documentElement.classList.add('windows')
+
 type Screen = 'home' | 'writing' | 'done' | 'failed'
 type Sheet = null | 'pick' | 'confirm' | 'stop' | 'more'
 // what is chosen on the main screen: an image of a system from the list, or a local file
@@ -208,7 +212,7 @@ export default function App() {
     )
 
   return (
-    <div className={`win ${canDrop ? 'droppable' : ''}`}>
+    <div className={`win ${onWindows ? 'windows' : ''} ${canDrop ? 'droppable' : ''}`}>
       <div className="drop"><span className="dropbox">{I.file}<b>{t.dropTitle}</b><span>{t.dropSub}</span></span></div>
       <div className="tb">
         <div className="name">{I.logo}Yuz Imager</div>
@@ -547,8 +551,9 @@ function Writing({ p, drive, name, asking, onStop }: { p: Progress | null; drive
   const left = p && p.rate > 0 && phase !== 'eject' ? seconds((p.total - p.done) / p.rate) : ''
   return (
     <>
-      <div className="huge">{Math.floor(frac * 100)}<small>%</small></div>
-      <div className={`track ${phase ? '' : 'wait'}`}><i style={{ width: `${frac * 100}%` }} /></div>
+      {/* each phase (write, then verify, …) starts a fresh number and bar instead of running the last one back to 0 */}
+      <div className="huge fresh" key={`n-${phase}`}>{Math.floor(frac * 100)}<small>%</small></div>
+      <div className={`track ${phase ? '' : 'wait'}`} key={`b-${phase}`}><i style={{ width: `${frac * 100}%` }} /></div>
       <div className="status">{status} · {name}</div>
       <div className="meta">
         {p && phase !== 'eject'
