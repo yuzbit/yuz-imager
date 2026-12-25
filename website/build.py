@@ -192,6 +192,7 @@ def guide(lang, slug):
 
 shutil.rmtree(DIST, ignore_errors=True)
 shutil.copytree(ROOT / 'assets', DIST / 'assets')
+shutil.copytree(ROOT / 'static', DIST, dirs_exist_ok=True) # served as they are, such as search engines' verification files
 for f in ('style.css', 'app.js'):
     shutil.copy(ROOT / f, DIST / f)
 urls = ''
