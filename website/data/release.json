@@ -1,0 +1,56 @@
+{
+ "macos": {
+  "app": "yuz-imager",
+  "channel": "stable",
+  "version": "0.2.0",
+  "build": 2000,
+  "notes": "Now on Windows (x64 and Arm64): write images to USB drives and SD cards, checked byte for byte\nWindows installer drives from Microsoft's ISO, made on Windows too (FAT32, large install.wim split)\nWriting asks for administrator permission through Windows' own prompt\nEach step of a write (write, verify) shows its own progress",
+  "minBuild": 0,
+  "publishedAt": "2026-12-21T17:46:10.950Z",
+  "files": [
+   {
+    "platform": "macos",
+    "name": "Yuz-Imager-0.2.0.dmg",
+    "url": "https://dl.yuzbit.com/yuz-imager/0.2.0/e8bd463c/Yuz-Imager-0.2.0.dmg",
+    "size": 11184209,
+    "sha256": "01c6e12973b11d27d8f8d88c33fa5665d5f92371c0dd87107521f0d44bb6e516"
+   }
+  ]
+ },
+ "windows-amd64": {
+  "app": "yuz-imager",
+  "channel": "stable",
+  "version": "0.2.0",
+  "build": 2000,
+  "notes": "Now on Windows (x64 and Arm64): write images to USB drives and SD cards, checked byte for byte\nWindows installer drives from Microsoft's ISO, made on Windows too (FAT32, large install.wim split)\nWriting asks for administrator permission through Windows' own prompt\nEach step of a write (write, verify) shows its own progress",
+  "minBuild": 0,
+  "publishedAt": "2026-12-21T17:46:10.950Z",
+  "files": [
+   {
+    "platform": "windows-amd64",
+    "name": "Yuz-Imager-0.2.0-windows-amd64.zip",
+    "url": "https://dl.yuzbit.com/yuz-imager/0.2.0/e75aeea5/Yuz-Imager-0.2.0-windows-amd64.zip",
+    "size": 7033299,
+    "sha256": "9656789f049f378584404fb7a7893ff0abff4c8dc5e5e15aa07149ffdbcaf9c5"
+   }
+  ]
+ },
+ "windows-arm64": {
+  "app": "yuz-imager",
+  "channel": "stable",
+  "version": "0.2.0",
+  "build": 2000,
+  "notes": "Now on Windows (x64 and Arm64): write images to USB drives and SD cards, checked byte for byte\nWindows installer drives from Microsoft's ISO, made on Windows too (FAT32, large install.wim split)\nWriting asks for administrator permission through Windows' own prompt\nEach step of a write (write, verify) shows its own progress",
+  "minBuild": 0,
+  "publishedAt": "2026-12-21T17:46:10.950Z",
+  "files": [
+   {
+    "platform": "windows-arm64",
+    "name": "Yuz-Imager-0.2.0-windows-arm64.zip",
+    "url": "https://dl.yuzbit.com/yuz-imager/0.2.0/8f3f1873/Yuz-Imager-0.2.0-windows-arm64.zip",
+    "size": 6495604,
+    "sha256": "51645b9d693c83c493f4d5a4e73ba5e40519c50efba5abc74d31e863d3bb6e48"
+   }
+  ]
+ }
+}
