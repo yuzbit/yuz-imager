@@ -1,10 +1,10 @@
 """All words on the site, English and Chinese. {n} = number of systems, {v} = app version."""
 
 UI = {
-    'en': dict(download='Download', other='中文', skip='Skip to content', faq='Questions',
+    'en': dict(download='Download', other='中文', skip='Skip to content', also='Also useful', faq='Questions',
                free='Download free', formac='Download free for Mac', forwin='Download free for Windows',
                files={'macos': 'Mac', 'windows-amd64': 'Windows', 'windows-arm64': 'Windows on Arm'}),
-    'zh': dict(download='下载', other='English', skip='跳到正文', faq='常见问题',
+    'zh': dict(download='下载', other='English', skip='跳到正文', also='相关页面', faq='常见问题',
                free='免费下载', formac='免费下载 Mac 版', forwin='免费下载 Windows 版',
                files={'macos': 'Mac', 'windows-amd64': 'Windows', 'windows-arm64': 'Windows Arm'}),
 }
@@ -17,7 +17,7 @@ HOME = {
         lead='Make a bootable USB drive on Mac or Windows.',
         alt='Yuz Imager main window with Ubuntu Desktop and a 63 GB USB drive selected',
         points=[('{n} systems built in', 'Ubuntu, Debian, Fedora, Proxmox, TrueNAS and more. Or open your own ISO.'),
-                ('Windows installers too', 'Turn Microsoft’s ISO into an installer drive, even on a Mac.'),
+                ('Windows installers too', '<a href="/windows-usb/">Turn Microsoft’s ISO into an installer drive</a>, even on a Mac.'),
                 ('Checked after writing', 'The drive is compared with the image, so you know it’s right.')],
         open_h='Free and open source',
         open_p='All the code is on GitHub under the MIT license. Read how your drive is written, build the app yourself, or help improve it.',
@@ -33,7 +33,7 @@ HOME = {
         lead='在 Mac 和 Windows 上轻松制作 U 盘启动盘。',
         alt='Yuz Imager 主界面，已选择 Ubuntu Desktop 和一个 63 GB 的 U 盘',
         points=[('内置 {n} 个系统', 'Ubuntu、Debian、Fedora、Proxmox、TrueNAS 等，也能打开自己的 ISO。'),
-                ('能做 Windows 安装盘', '用微软官网的 ISO，Mac 上也能做。'),
+                ('能做 Windows 安装盘', '<a href="/zh/windows-usb/">用微软官网的 ISO 制作</a>，Mac 上也能做。'),
                 ('写完自动校验', '把 U 盘和镜像比对一遍，确认没有写错。')],
         open_h='免费，而且开源',
         open_p='全部代码都在 GitHub 上，采用 MIT 许可证。你可以查看它怎么写盘，自己编译，也可以一起改进。',
@@ -122,5 +122,37 @@ GUIDES = {
             rest='<h2>从 U 盘启动</h2><p>插入 U 盘，开机后马上按启动菜单键，常见的有 F12、F11、F9 和 Esc。Intel 芯片的 Mac 开机时按住 Option 键。选择 U 盘就能启动。</p><p>Apple 芯片的 Mac 可以制作启动盘，但不能用它启动。</p>'
                  '<h2>电脑提示无法读取 U 盘</h2><p>写入 Linux 之后这是正常的。Mac 和 Windows 读不了 Linux 的文件系统，但 U 盘没有问题。不要格式化，直接推出就行。</p>'
                  '<h2>恢复成普通 U 盘</h2><p>Mac 用“磁盘工具”，Windows 用“磁盘管理”，抹掉后重新格式化。选 exFAT 格式，两种电脑都能用。</p>'),
+    },
+    'rufus-for-mac': {
+        'en': dict(
+            short='Rufus for Mac', title='Rufus for Mac? A Free Alternative That Runs on macOS',
+            desc='Rufus only runs on Windows. Yuz Imager is a free, open source alternative for Mac that makes Windows 11 and Linux USB drives. See how, and what differs.',
+            h1='Looking for Rufus on a Mac?',
+            lead='Rufus only runs on Windows; there is no Mac version. Yuz Imager is a free, open source app that makes bootable USB drives on a Mac, including Windows installers.',
+            img='home', alt='Yuz Imager main window on a Mac, ready to write Ubuntu to a USB drive', supply='USB drive, 8 GB or larger',
+            need_h='What you need',
+            need=['A Mac with Apple silicon or Intel, and macOS 12 or later.', 'A USB drive of 8 GB or more. Everything on it will be erased.'],
+            steps_h='Make a bootable USB drive on your Mac',
+            steps=[('Pick what to write', 'Choose a system from the list, or open an ISO, such as <a href="/windows-usb/">Windows 11 from Microsoft</a>.'),
+                   ('Select your USB drive', 'Choose it at the bottom of the window. Check the name and size.'),
+                   ('Click Write and confirm', 'Your Mac asks for your password. The drive is checked after writing.')],
+            rest='<h2>What Yuz Imager does like Rufus</h2><ul><li>Writes ISO and IMG files to USB drives.</li><li>Makes Windows installer drives, including Windows files over 4 GB.</li><li>Costs nothing and is open source.</li></ul>'
+                 '<h2>What only Rufus does</h2><ul><li>Makes drives for old PCs that start with legacy BIOS. Yuz Imager’s Windows drives need UEFI.</li><li>Offers to remove the Windows 11 hardware checks, such as TPM.</li><li>Lets you choose the partition scheme and file system yourself.</li></ul><p>If you need one of these, use Rufus on a Windows PC.</p>'
+                 '<p>Yuz Imager isn’t connected to Rufus or its author.</p>'),
+        'zh': dict(
+            short='Mac 版 Rufus 替代', title='Rufus 有 Mac 版吗？Mac 上免费的替代工具 | Yuz Imager',
+            desc='Rufus 只有 Windows 版。Yuz Imager 是免费开源的 Mac 替代工具，可以制作 Win11 安装 U 盘和 Linux 启动盘。这里介绍使用步骤，以及它和 Rufus 的区别。',
+            h1='在 Mac 上找 Rufus？',
+            lead='Rufus 只能在 Windows 上运行，没有 Mac 版。Yuz Imager 免费开源，可以在 Mac 上制作 U 盘启动盘，也能做 Windows 安装盘。',
+            img='home', alt='Mac 上的 Yuz Imager 主界面，准备把 Ubuntu 写入 U 盘', supply='8 GB 或更大的 U 盘',
+            need_h='需要准备',
+            need=['一台 macOS 12 或更高版本的 Mac，Apple 芯片和 Intel 都可以。', '一个 8 GB 或更大的 U 盘，上面的所有文件都会被抹掉。'],
+            steps_h='在 Mac 上制作启动盘',
+            steps=[('选择要写入的系统', '从列表里选一个，或者打开 ISO，比如<a href="/zh/windows-usb/">微软官网的 Windows 11</a>。'),
+                   ('选择 U 盘', '在窗口下方选中它，核对一下名称和容量。'),
+                   ('点“写入”并确认', 'Mac 会要求输入密码，写完后会自动校验。')],
+            rest='<h2>和 Rufus 一样能做的</h2><ul><li>把 ISO、IMG 镜像写入 U 盘。</li><li>制作 Windows 安装盘，也能处理超过 4 GB 的安装文件。</li><li>免费，而且开源。</li></ul>'
+                 '<h2>只有 Rufus 能做的</h2><ul><li>制作传统 BIOS 老电脑用的启动盘。Yuz Imager 做的 Windows 安装盘只支持 UEFI。</li><li>去掉 Windows 11 的 TPM 等硬件检查。</li><li>自己选择分区方式和文件系统。</li></ul><p>如果需要这些功能，请在 Windows 电脑上使用 Rufus。</p>'
+                 '<p>Yuz Imager 与 Rufus 及其作者没有关系。</p>'),
     },
 }

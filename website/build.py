@@ -96,6 +96,7 @@ def head(lang, slug, title, desc, kind, extra):
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<script defer src="/_vercel/insights/script.js"></script>
 {extra}
 </head>
 '''
@@ -171,6 +172,7 @@ def guide(lang, slug):
         {'@type': 'ListItem', 'position': 1, 'name': 'Yuz Imager', 'item': SITE + path(lang)},
         {'@type': 'ListItem', 'position': 2, 'name': g['h1'], 'item': url}]}
     steps = ''.join(f'<li><strong>{t}</strong><br>{p}</li>' for t, p in g['steps'])
+    also = ''.join(f'<li><a href="{path(lang, k)}">{GUIDES[k][lang]["h1"]}</a></li>' for k in GUIDES if k != slug)
     return head(lang, slug, g['title'], g['desc'], 'article', ld(howto, crumbs)) + f'''<body class="guide">
 <a class="skip" href="#main">{u['skip']}</a>
 {header(lang, slug)}
@@ -181,6 +183,7 @@ def guide(lang, slug):
 <h2>{g['need_h']}</h2><ul>{''.join(f'<li>{x}</li>' for x in g['need'])}</ul>
 <h2>{g['steps_h']}</h2><ol>{steps}</ol>
 {g['rest']}
+<h2>{u['also']}</h2><ul>{also}</ul>
 </main>
 {footer(lang)}
 </body></html>

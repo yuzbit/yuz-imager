@@ -15,3 +15,5 @@ Static site, English at `/` and Chinese at `/zh/`, with a Windows and a Linux US
 
 Vercel project with this repository, Root Directory `website`; `vercel.json` holds the rest. A push to `main` that changes
 this folder publishes it. Domain `imager.yuzbit.com`: a CNAME in Cloudflare DNS to the target Vercel shows, proxy off.
+
+Vercel Web Analytics counts visits, without cookies. Its script exists only on Vercel, so a local preview reports it missing.
